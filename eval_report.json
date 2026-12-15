@@ -1,0 +1,34 @@
+{
+  "total_samples": 100,
+  "valid_json_pct": 100.0,
+  "schema_compliant_pct": 100.0,
+  "step_op_accuracy_pct": 99.0,
+  "failure_count": 1,
+  "sample_failures": [
+    {
+      "index": 53,
+      "command": "ileri geri git hemen",
+      "expected": {
+        "valid": true,
+        "reason": null,
+        "summary": "İleri git, geri dön",
+        "steps": [
+          {
+            "op": "drive",
+            "x": 0,
+            "y": 60,
+            "durationMs": 2000
+          },
+          {
+            "op": "drive",
+            "x": 0,
+            "y": -60,
+            "durationMs": 2000
+          }
+        ]
+      },
+      "predicted_raw": "{\"valid\": true, \"reason\": null, \"summary\": \"Normal geri git\", \"steps\": [{\"op\": \"drive\", \"x\": 0, \"y\": -60, \"durationMs\": 1500}]}",
+      "error": "Adım/op uyuşmazlığı: beklenen valid=True ops=['drive', 'drive'], üretilen valid=True ops=['drive']"
+    }
+  ]
+}
