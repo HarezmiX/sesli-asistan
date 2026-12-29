@@ -1,34 +1,234 @@
 {
   "total_samples": 100,
-  "valid_json_pct": 100.0,
-  "schema_compliant_pct": 100.0,
-  "step_op_accuracy_pct": 99.0,
-  "failure_count": 1,
+  "valid_json_pct": 98.0,
+  "schema_compliant_pct": 97.0,
+  "step_op_accuracy_pct": 95.0,
+  "failure_count": 5,
   "sample_failures": [
     {
-      "index": 53,
-      "command": "ileri geri git hemen",
+      "index": 6,
+      "command": "harezmix zikzak çiz",
       "expected": {
         "valid": true,
         "reason": null,
-        "summary": "İleri git, geri dön",
+        "summary": "Zikzak çizerek ilerle",
         "steps": [
           {
             "op": "drive",
-            "x": 0,
+            "x": 35,
             "y": 60,
-            "durationMs": 2000
+            "durationMs": 900
           },
           {
             "op": "drive",
-            "x": 0,
-            "y": -60,
-            "durationMs": 2000
+            "x": -35,
+            "y": 60,
+            "durationMs": 900
+          },
+          {
+            "op": "drive",
+            "x": 35,
+            "y": 60,
+            "durationMs": 900
+          },
+          {
+            "op": "drive",
+            "x": -35,
+            "y": 60,
+            "durationMs": 900
           }
         ]
       },
-      "predicted_raw": "{\"valid\": true, \"reason\": null, \"summary\": \"Normal geri git\", \"steps\": [{\"op\": \"drive\", \"x\": 0, \"y\": -60, \"durationMs\": 1500}]}",
-      "error": "Adım/op uyuşmazlığı: beklenen valid=True ops=['drive', 'drive'], üretilen valid=True ops=['drive']"
+      "predicted_raw": "{\"valid\": true, \"reason\": null, \"summary\": \"Zikzak çizerek ilerle\", \"steps\": [{\"op\": \"drive\", \"x\": 35, \"y\": 60, \"durationMs\": 900}, {\"op\": \"drive\", \"x\": -35, \"y\": 60, \"durationMs\": 900}, {\"op\": \"drive\", \"x\": 35, \"y\": 60, \"durationMs\": 900}, {\"op\": \"drive\", \"x\": -35, \"y\": 60, \"durationMs\": 900}, {\"op\": \"drive\", \"x\": 35, \"y\": 60, \"durationMs\": 900}, {\"op\": \"drive\", \"x\": -35, \"y\": 60, \"durationMs\": 900}, {\"op\": \"drive\", \"x\": 35, \"y\": 60, \"durationMs\": 900}, {\"op\": \"drive\", \"x\": -35, \"y\": 60, \"durationMs\": 900}, {\"op\": \"drive\", \"x\": 35, \"y\": 60, \"durationMs\": 900}, {\"op\": \"drive\", \"x\": -35, \"y\": 60, \"durationMs\": 900}, {\"op\":",
+      "error": "JSON ayrıştırma hatası: Expecting value: line 1 column 630 (char 629)"
+    },
+    {
+      "index": 33,
+      "command": "tik çiz sonra ekranda Robot hazır göster lütfen",
+      "expected": {
+        "valid": true,
+        "reason": null,
+        "summary": "Ekrana onay işareti çiz, Ekrana Robot hazır yaz",
+        "steps": [
+          {
+            "op": "lcd_draw",
+            "shape": "check"
+          },
+          {
+            "op": "lcd_text",
+            "text": "Robot hazır"
+          }
+        ]
+      },
+      "predicted_raw": "{\"valid\": true, \"reason\": null, \"summary\": \"Ekrana tik çiz, Ekrana Robot hazır yaz\", \"steps\": [{\"op\": \"lcd_draw\", \"shape\": \"tear\"}, {\"op\": \"lcd_text\", \"text\": \"Robot hazır\"}]}",
+      "error": "Şema hatası: {'op': 'lcd_draw', 'shape': 'tear'} is not valid under any of the given schemas"
+    },
+    {
+      "index": 47,
+      "command": "abi dur bak şey zikzak çiz",
+      "expected": {
+        "valid": true,
+        "reason": null,
+        "summary": "Zikzak çizerek ilerle",
+        "steps": [
+          {
+            "op": "drive",
+            "x": 35,
+            "y": 60,
+            "durationMs": 900
+          },
+          {
+            "op": "drive",
+            "x": -35,
+            "y": 60,
+            "durationMs": 900
+          },
+          {
+            "op": "drive",
+            "x": 35,
+            "y": 60,
+            "durationMs": 900
+          },
+          {
+            "op": "drive",
+            "x": -35,
+            "y": 60,
+            "durationMs": 900
+          }
+        ]
+      },
+      "predicted_raw": "{\"valid\": true, \"reason\": null, \"summary\": \"Zikzak çizerek ilerle\", \"steps\": [{\"op\": \"drive\", \"x\": 35, \"y\": 60, \"durationMs\": 900}, {\"op\": \"drive\", \"x\": -35, \"y\": 60, \"durationMs\": 900}, {\"op\": \"drive\", \"x\": 35, \"y\": 60, \"durationMs\": 900}, {\"op\": \"drive\", \"x\": -35, \"y\": 60, \"durationMs\": 900}, {\"op\": \"drive\", \"x\": 35, \"y\": 60, \"durationMs\": 900}, {\"op\": \"drive\", \"x\": -35, \"y\": 60, \"durationMs\": 900}, {\"op\": \"drive\", \"x\": 35, \"y\": 60, \"durationMs\": 900}, {\"op\": \"drive\", \"x\": -35, \"y\": 60, \"durationMs\": 900}, {\"op\": \"drive\", \"x\": 35, \"y\": 60, \"durationMs\": 900}, {\"op\": \"drive\", \"x\": -35, \"y\": 60, \"durationMs\": 900}, {\"op\":",
+      "error": "JSON ayrıştırma hatası: Expecting value: line 1 column 630 (char 629)"
+    },
+    {
+      "index": 96,
+      "command": "wait listen robot draw a square then turn on rainbow",
+      "expected": {
+        "valid": true,
+        "reason": null,
+        "summary": "Draw 20 cm square, LED rainbow",
+        "steps": [
+          {
+            "op": "drive_distance",
+            "direction": "forward",
+            "distanceCm": 20,
+            "speed": 60
+          },
+          {
+            "op": "turn_angle",
+            "direction": "right",
+            "angleDeg": 90,
+            "speed": 60
+          },
+          {
+            "op": "drive_distance",
+            "direction": "forward",
+            "distanceCm": 20,
+            "speed": 60
+          },
+          {
+            "op": "turn_angle",
+            "direction": "right",
+            "angleDeg": 90,
+            "speed": 60
+          },
+          {
+            "op": "drive_distance",
+            "direction": "forward",
+            "distanceCm": 20,
+            "speed": 60
+          },
+          {
+            "op": "turn_angle",
+            "direction": "right",
+            "angleDeg": 90,
+            "speed": 60
+          },
+          {
+            "op": "drive_distance",
+            "direction": "forward",
+            "distanceCm": 20,
+            "speed": 60
+          },
+          {
+            "op": "turn_angle",
+            "direction": "right",
+            "angleDeg": 90,
+            "speed": 60
+          },
+          {
+            "op": "led",
+            "color": "rainbow"
+          }
+        ]
+      },
+      "predicted_raw": "{\"valid\": true, \"reason\": null, \"summary\": \"Draw 40 cm square, LED rainbow\", \"steps\": [{\"op\": \"drive_distance\", \"direction\": \"forward\", \"distanceCm\": 40, \"speed\": 60}, {\"op\": \"turn_angle\", \"direction\": \"right\", \"angleDeg\": 90, \"speed\": 60}, {\"op\": \"drive_distance\", \"direction\": \"forward\", \"distanceCm\": 40, \"speed\": 60}, {\"op\": \"turn_angle\", \"direction\": \"right\", \"angleDeg\": 90, \"speed\": 60}, {\"op\": \"led\", \"color\": \"rainbow\"}]}",
+      "error": "Adım/op uyuşmazlığı: beklenen valid=True ops=['drive_distance', 'turn_angle', 'drive_distance', 'turn_angle', 'drive_distance', 'turn_angle', 'drive_distance', 'turn_angle', 'led'], üretilen valid=True ops=['drive_distance', 'turn_angle', 'drive_distance', 'turn_angle', 'led']"
+    },
+    {
+      "index": 97,
+      "command": "can you draw a square then turn on rainbow please",
+      "expected": {
+        "valid": true,
+        "reason": null,
+        "summary": "Draw 30 cm square, LED rainbow",
+        "steps": [
+          {
+            "op": "drive_distance",
+            "direction": "forward",
+            "distanceCm": 30,
+            "speed": 60
+          },
+          {
+            "op": "turn_angle",
+            "direction": "right",
+            "angleDeg": 90,
+            "speed": 60
+          },
+          {
+            "op": "drive_distance",
+            "direction": "forward",
+            "distanceCm": 30,
+            "speed": 60
+          },
+          {
+            "op": "turn_angle",
+            "direction": "right",
+            "angleDeg": 90,
+            "speed": 60
+          },
+          {
+            "op": "drive_distance",
+            "direction": "forward",
+            "distanceCm": 30,
+            "speed": 60
+          },
+          {
+            "op": "turn_angle",
+            "direction": "right",
+            "angleDeg": 90,
+            "speed": 60
+          },
+          {
+            "op": "drive_distance",
+            "direction": "forward",
+            "distanceCm": 30,
+            "speed": 60
+          },
+          {
+            "op": "turn_angle",
+            "direction": "right",
+            "angleDeg": 90,
+            "speed": 60
+          },
+          {
+            "op": "led",
+            "color": "rainbow"
+          }
+        ]
+      },
+      "predicted_raw": "{\"valid\": true, \"reason\": null, \"summary\": \"Draw 40 cm square, LED rainbow\", \"steps\": [{\"op\": \"drive_distance\", \"direction\": \"forward\", \"distanceCm\": 40, \"speed\": 60}, {\"op\": \"turn_angle\", \"direction\": \"right\", \"angleDeg\": 90, \"speed\": 60}, {\"op\": \"drive_distance\", \"direction\": \"forward\", \"distanceCm\": 40, \"speed\": 60}, {\"op\": \"turn_angle\", \"direction\": \"right\", \"angleDeg\": 90, \"speed\": 60}, {\"op\": \"led\", \"color\": \"rainbow\"}]}",
+      "error": "Adım/op uyuşmazlığı: beklenen valid=True ops=['drive_distance', 'turn_angle', 'drive_distance', 'turn_angle', 'drive_distance', 'turn_angle', 'drive_distance', 'turn_angle', 'led'], üretilen valid=True ops=['drive_distance', 'turn_angle', 'drive_distance', 'turn_angle', 'led']"
     }
   ]
 }
